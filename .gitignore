@@ -1,0 +1,5 @@
+node_modules/
+dist/
+.beads/
+*.ico
+assets/placeholder.png
