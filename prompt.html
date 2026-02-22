@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Change Hotkey</title>
+  <style>
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; text-align: center; padding: 20px; background: #fafafa; color: #333; margin: 0; }
+    h3 { margin-top: 0; }
+    #hotkey-input { padding: 12px; font-size: 18px; width: 80%; margin: 15px 0; text-align: center; cursor: pointer; border: 2px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+    #hotkey-input:focus { border-color: #0078d7; outline: none; }
+    button { padding: 10px 24px; font-size: 14px; cursor: pointer; border: none; border-radius: 4px; background: #0078d7; color: white; transition: background 0.2s; margin: 0 5px; }
+    button:hover { background: #005a9e; }
+    #cancel-btn { background: #e0e0e0; color: #333; }
+    #cancel-btn:hover { background: #ccc; }
+  </style>
+</head>
+<body>
+  <h3>Press a new hotkey combination</h3>
+  <input type="text" id="hotkey-input" placeholder="Click here and press keys..." readonly>
+  <br>
+  <button id="save-btn">Save</button>
+  <button id="cancel-btn">Cancel</button>
+
+  <script>
+    const input = document.getElementById('hotkey-input');
+    const saveBtn = document.getElementById('save-btn');
+    const cancelBtn = document.getElementById('cancel-btn');
+    
+    let currentKeys = new Set();
+    
+    input.addEventListener('keydown', (e) => {
+      e.preventDefault();
+      
+      let key = e.key.toUpperCase();
+      if (key === 'CONTROL') key = 'CTRL';
+      if (key === 'ESCAPE') key = 'ESC';
+      if (key === ' ') key = 'SPACE';
+      if (e.code === 'Backquote' || key === '`') key = '`';
+      
+      currentKeys.add(key);
+      
+      // Enforce order: modifiers first
+      const arr = Array.from(currentKeys);
+      const modifiers = ['CTRL', 'ALT', 'SHIFT', 'WIN'];
+      const sorted = arr.sort((a, b) => {
+        const aIsMod = modifiers.includes(a);
+        const bIsMod = modifiers.includes(b);
+        if (aIsMod && !bIsMod) return -1;
+        if (!aIsMod && bIsMod) return 1;
+        return 0;
+      });
+      
+      input.value = sorted.join('+');
+    });
+    
+    input.addEventListener('keyup', (e) => {
+      e.preventDefault();
+      currentKeys.clear();
+    });
+    
+    saveBtn.addEventListener('click', () => {
+      if (input.value) {
+        window.swiftCursorAPI.saveHotkey(input.value);
+        window.close();
+      }
+    });
+    
+    cancelBtn.addEventListener('click', () => {
+      window.close();
+    });
+  </script>
+</body>
+</html>

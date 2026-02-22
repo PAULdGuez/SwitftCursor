@@ -1,0 +1,8 @@
+{
+    "hotkey": "CTRL+`",
+    "fallbackHotkey": "CTRL+F8",
+    "startWithWindows": true,
+    "animationEnabled": true,
+    "animationDurationMs": 60,
+    "electronVersion": "25"
+}

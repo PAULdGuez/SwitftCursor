@@ -1,0 +1,36 @@
+{
+    "name": "swiftcursor",
+    "version": "2.0.0",
+    "description": "A lightweight background Windows app that teleports the mouse cursor between monitors.",
+    "main": "main.js",
+    "scripts": {
+        "start": "electron .",
+        "postinstall": "electron-rebuild",
+        "generate-icon": "node assets/generateIcon.js",
+        "build": "electron-builder"
+    },
+    "dependencies": {
+        "robotjs": "^0.6.0",
+        "node-global-key-listener": "^0.0.12"
+    },
+    "devDependencies": {
+        "electron": "^25.8.4",
+        "electron-builder": "^24.6.4",
+        "electron-rebuild": "^3.2.9",
+        "png-to-ico": "^2.1.8",
+        "sharp": "^0.32.6"
+    },
+    "build": {
+        "appId": "com.swiftcursor.app",
+        "productName": "SwiftCursor",
+        "win": {
+            "target": "nsis",
+            "icon": "assets/icon.ico"
+        },
+        "nsis": {
+            "oneClick": false,
+            "perMachine": false,
+            "allowToChangeInstallationDirectory": true
+        }
+    }
+}
