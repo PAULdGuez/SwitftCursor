@@ -10,7 +10,7 @@
         "build": "electron-builder"
     },
     "dependencies": {
-        "robotjs": "^0.6.0",
+        "koffi": "^2.15.1",
         "node-global-key-listener": "^0.0.12"
     },
     "devDependencies": {
